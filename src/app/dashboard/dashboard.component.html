@@ -1,0 +1,54 @@
+<div class="dashboard-wrapper">
+    <header class="dashboard-header">
+      <h2>Dashboard</h2>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </header>
+  
+    <div *ngIf="isLoading" class="loading">Loading dashboard data...</div>
+    <div *ngIf="errorMessage" class="error-banner">{{ errorMessage }}</div>
+  
+    <div *ngIf="!isLoading && !errorMessage" class="dashboard-content">
+  
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3>Overview (Donut)</h3>
+          <ngx-charts-pie-chart
+            [results]="donutData"
+            [doughnut]="true"
+            [scheme]="colorScheme"
+            [labels]="true"
+            [legend]="true"
+            [view]="[400, 300]">
+          </ngx-charts-pie-chart>
+        </div>
+  
+        <div class="chart-card">
+          <h3>Overview (Bar)</h3>
+          <ngx-charts-bar-vertical
+            [results]="barData"
+            [scheme]="colorScheme"
+            [xAxis]="true"
+            [yAxis]="true"
+            [view]="[400, 300]">
+          </ngx-charts-bar-vertical>
+        </div>
+      </div>
+  
+      <div class="table-card">
+        <h3>Users</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th *ngFor="let col of tableColumns">{{ col }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of tableData">
+              <td *ngFor="let col of tableColumns">{{ row[col] }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  
+    </div>
+  </div>
